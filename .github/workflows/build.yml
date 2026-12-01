@@ -19,6 +19,7 @@ jobs:
           cache: 'maven'
       - name: Setup FFmpeg
         run: |
+          sudo apt-get update
           sudo apt-get install -y ffmpeg
           ffmpeg -version
       - name: Build
