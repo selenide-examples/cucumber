@@ -13,6 +13,8 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 public class TextSearchStepDefinitions {
+  private static final String ORGANIC_RESULTS = "[data-testid=\"mainline\"] li[data-layout=\"organic\"]";
+
   @Given("an open browser with duckduckgo.com")
   public void openSearchPage() {
     open("https://duckduckgo.com");
@@ -25,11 +27,11 @@ public class TextSearchStepDefinitions {
 
   @Then("at least top {int} matches should be shown")
   public void topTenMatchesShouldBeShown(int resultsCount) {
-    $$("[data-testid=\"mainline\"] li").shouldHave(sizeGreaterThanOrEqual(resultsCount));
+    $$(ORGANIC_RESULTS).shouldHave(sizeGreaterThanOrEqual(resultsCount));
   }
 
   @Then("the first one should contain {string}")
   public void theFirstOneShouldContainKeyword(String expectedText) {
-    $("[data-testid=\"mainline\"] li").shouldHave(text(expectedText));
+    $(ORGANIC_RESULTS).shouldHave(text(expectedText));
   }
 }
